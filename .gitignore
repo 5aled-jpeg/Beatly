@@ -1,0 +1,6 @@
+﻿node_modules/
+release/
+dist/
+*.exe
+*.db
+build/
