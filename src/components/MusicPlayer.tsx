@@ -173,14 +173,17 @@ export const MusicToggleButton = ({
         {/* Progress and Timer */}
         <div className="flex-grow flex flex-col gap-2">
             <div 
-                className="w-full h-3 bg-foreground/10 dark:bg-black/40 rounded-full overflow-hidden cursor-pointer relative shadow-inner"
+                className="w-full h-4 bg-foreground/10 dark:bg-black/40 rounded-full cursor-pointer relative flex items-center shadow-inner group"
                 onClick={handleSeek}
                 title="Seek"
             >
                 <div
-                className="h-full bg-gradient-to-r from-emerald-400 to-cyan-500 rounded-full shadow-[0_0_10px_rgba(52,211,153,0.5)]"
+                className="h-full bg-black dark:bg-white rounded-full relative flex items-center justify-end"
                 style={{ width: `${progress}%` }}
-                />
+                >
+                    {/* Spotify-style Circle Indicator */}
+                    <div className="w-5 h-5 bg-white dark:bg-black rounded-full shadow-md absolute -right-2.5 border border-black/10 dark:border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
+                </div>
             </div>
             <div className="flex justify-between w-full text-xs font-medium text-foreground/70 tracking-wide px-1">
                 <span>{formatTime(currentTime)}</span>
